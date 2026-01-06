@@ -1,144 +1,45 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { Helmet } from "react-helmet";
-import Header from "components/ui/Header";
-import BreadcrumbNavigation from "components/ui/BreadcrumbNavigation";
-import OfflineStatusBanner from "components/ui/OfflineStatusBanner";
+import Header from "components/layout/Header";
+import BreadcrumbNavigation from "components/layout/BreadcrumbNavigation";
+import OfflineStatusBanner from "components/layout/OfflineStatusBanner";
+import Navbar from "components/layout/Navbar";
+
 import OfflineStatusCard from "./components/OfflineStatusCard";
 import CacheInfoCard from "./components/CacheInfoCard";
 import GeolocationCard from "./components/GeolocationCard";
 import CachedCountryList from "./components/CachedCountryList";
 import OfflineSearchInterface from "./components/OfflineSearchInterface";
-import {
-  OfflineStatus,
-  CacheInfo,
-  CachedCountry,
-  GeolocationData,
-  SearchResult,
-} from "./types";
-import { loadCountriesFromCache } from 'utils/restCountries';
-import Navbar from "components/ui/Navbar";
+import { useOfflineMode } from "./hooks/useOfflineMode";
 
+/**
+ * The offline mode page component.
+ * Provides a specialized interface for when the user is disconnected from the internet.
+ * Displays cached country data, allows searching within the cache, and provides connection status information.
+ *
+ * This component is now a pure presentation layer, with state and logic managed by useOfflineMode.
+ *
+ * @component
+ * @returns {JSX.Element} The rendered offline mode page.
+ */
 const OfflineModePage = () => {
-  const [offlineStatus, setOfflineStatus] = useState<OfflineStatus>({
-    isOffline: !navigator.onLine,
-    lastOnline: new Date(Date.now() - 1800000), // 30 minutes ago
-    connectionAttempts: 3,
-    isRetrying: false,
-  });
-
-  const [cacheInfo] = useState<CacheInfo>({
-    totalCountries: 195,
-    lastCacheUpdate: new Date(Date.now() - 3600000), // 1 hour ago
-    cacheSize: "2.4 MB",
-    isExpired: false,
-  });
-
-  const [cachedCountries, setCachedCountries] = useState<CachedCountry[]>(() => {
-    const cached = loadCountriesFromCache();
-    if (!cached || !cached.countries) {
-      return [];
-    }
-
-    const countries = cached.countries as any[];
-    return countries.map((c) => {
-      const primaryTz = c.timezones && c.timezones[0];
-      const regions = (c.timezones || []).slice(1).map((tz: any, idx: number) => ({
-        id: `${c.id}-r-${idx}`,
-        name: tz.name || tz.id || `Region ${idx + 1}`,
-        timezone: tz.name || tz.id,
-        utcOffset: tz.offset || 'UTC',
-        currentTime: (tz.currentTime && new Date(tz.currentTime).toISOString()) || new Date().toISOString()
-      }));
-
-      return {
-        id: c.id,
-        name: c.name,
-        flag: c.flag,
-        timezone: primaryTz?.name || (regions[0] && regions[0].timezone) || '',
-        utcOffset: primaryTz?.offset || 'UTC',
-        currentTime: (primaryTz?.currentTime && new Date(primaryTz.currentTime).toISOString()) || new Date().toISOString(),
-        lastUpdated: new Date(cached.cachedAt),
-        regions: regions.length ? regions : undefined
-      } as CachedCountry;
-    });
-  });
-
-  const searchResults: SearchResult[] = cachedCountries.map((country) => ({
-    id: country.id,
-    name: country.name,
-    country: country.name,
-    timezone: country.timezone,
-    flag: country.flag,
-    isFromCache: true,
-  }));
-
-  useEffect(() => {
-    const handleOnline = () => {
-      setOfflineStatus((prev) => ({
-        ...prev,
-        isOffline: false,
-        lastOnline: new Date(),
-        isRetrying: false,
-      }));
-    };
-
-    const handleOffline = () => {
-      setOfflineStatus((prev) => ({
-        ...prev,
-        isOffline: true,
-        isRetrying: false,
-      }));
-    };
-
-    window.addEventListener("online", handleOnline);
-    window.addEventListener("offline", handleOffline);
-
-    return () => {
-      window.removeEventListener("online", handleOnline);
-      window.removeEventListener("offline", handleOffline);
-    };
-  }, []);
-
-  const handleRetryConnection = () => {
-    setOfflineStatus((prev) => ({
-      ...prev,
-      isRetrying: true,
-      connectionAttempts: prev.connectionAttempts + 1,
-    }));
-
-    // Simulate retry attempt
-    setTimeout(() => {
-      if (navigator.onLine) {
-        setOfflineStatus((prev) => ({
-          ...prev,
-          isOffline: false,
-          lastOnline: new Date(),
-          isRetrying: false,
-        }));
-      } else {
-        setOfflineStatus((prev) => ({
-          ...prev,
-          isRetrying: false,
-        }));
-      }
-    }, 2000);
-  };
-
-  const handleLocationUpdate = (locationData: GeolocationData) => {
-    console.log("Location updated:", locationData);
-  };
-
-  const handleSearchResultSelect = (result: SearchResult) => {
-    console.log("Search result selected:", result);
-  };
+  const {
+    offlineStatus,
+    cacheInfo,
+    cachedCountries,
+    searchResults,
+    handleRetryConnection,
+    handleLocationUpdate,
+    handleSearchResultSelect,
+  } = useOfflineMode();
 
   return (
     <>
       <Helmet>
-        <title>Offline Mode - WorldTimeSage</title>
+        <title>Offline Mode - WorldTime Pro</title>
         <meta
           name="description"
-          content="Access cached timezone data and location-based time information while offline. WorldTimeSagevides essential timezone functionality even without internet connectivity."
+          content="Access cached timezone data and location-based time information while offline. WorldTime Pro provides essential timezone functionality even without internet connectivity."
         />
         <meta
           name="keywords"
@@ -152,7 +53,7 @@ const OfflineModePage = () => {
 
         <OfflineStatusBanner onRetry={handleRetryConnection} />
 
-        <main className="pt-16 pb-8 lg:pl-72">
+        <main className="pt-16">
           <div className="max-w-7xl mx-auto px-4 py-6 lg:px-6">
             <div className="mb-6">
               <BreadcrumbNavigation customItems={[]} />
@@ -181,7 +82,7 @@ const OfflineModePage = () => {
               />
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-[repeat(auto-fit,_minmax(30rem,1fr))] gap-6 mb-8">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
               <div className="lg:col-span-2">
                 <OfflineStatusCard
                   status={offlineStatus}
@@ -194,8 +95,8 @@ const OfflineModePage = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-[repeat(auto-fit,_minmax(30rem,1fr))] gap-6 mb-8">
-              <div>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+              <div className="lg:col-span-2">
                 <CachedCountryList countries={cachedCountries} />
               </div>
 

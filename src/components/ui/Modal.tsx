@@ -2,16 +2,39 @@ import React, { useEffect, useRef } from 'react';
 
 import Button from './Button';
 
+/**
+ * Props for the Modal component.
+ * @interface ModalProps
+ */
 interface ModalProps {
+  /** Whether the modal is currently visible. */
   isOpen: boolean;
+  /** Callback function triggered to close the modal. */
   onClose: () => void;
+  /** Title displayed in the modal header. */
   title: string;
+  /** The content to be rendered inside the modal body. */
   children: React.ReactNode;
+  /** The maximum width of the modal. Defaults to 'md'. */
   size?: 'sm' | 'md' | 'lg' | 'xl';
+  /** Whether to show a close button in the header. Defaults to true. */
   showCloseButton?: boolean;
+  /** Whether clicking the backdrop should trigger the onClose callback. Defaults to true. */
   closeOnBackdrop?: boolean;
 }
 
+/**
+ * A reusable modal dialog component with backdrop, header, and body.
+ * Supports keyboard 'Escape' to close and backdrop click to close.
+ *
+ * @component
+ * @example
+ * ```tsx
+ * <Modal isOpen={showModal} onClose={() => setShowModal(false)} title="Confirm Action">
+ *   <p>Are you sure you want to proceed?</p>
+ * </Modal>
+ * ```
+ */
 const Modal: React.FC<ModalProps> = ({
   isOpen,
   onClose,
@@ -97,3 +120,6 @@ const Modal: React.FC<ModalProps> = ({
 };
 
 export default Modal;
+
+
+

@@ -4,14 +4,37 @@ import { cn } from "../../utils/cn";
 
 type CheckboxSize = "sm" | "default" | "lg";
 
+/**
+ * Props for the Checkbox component.
+ * @interface CheckboxProps
+ */
 export interface CheckboxProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'> {
+    /** Whether the checkbox is in an indeterminate state. */
     indeterminate?: boolean;
+    /** The label text for the checkbox. */
     label?: string;
+    /** Optional secondary text to describe the checkbox. */
     description?: string;
+    /** Error message to display below the checkbox. */
     error?: string;
+    /** The size variant of the checkbox. */
     size?: CheckboxSize;
 }
 
+/**
+ * A custom-styled checkbox component that supports labels, descriptions, indeterminate states, and error messaging.
+ * Built as a wrapper around the native HTML checkbox input for accessibility and reliability.
+ *
+ * @component
+ * @example
+ * ```tsx
+ * <Checkbox
+ *   label="Accept Terms"
+ *   description="Agree to the privacy policy"
+ *   onChange={(e) => console.log(e.target.checked)}
+ * />
+ * ```
+ */
 const Checkbox = React.forwardRef < HTMLInputElement, CheckboxProps> (({
     className,
     id,
@@ -161,3 +184,6 @@ const CheckboxGroup = React.forwardRef < HTMLFieldSetElement, CheckboxGroupProps
 CheckboxGroup.displayName = "CheckboxGroup";
 
 export { Checkbox, CheckboxGroup };
+
+
+

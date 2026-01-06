@@ -1,15 +1,29 @@
 import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import Icon from 'components/AppIcon';
+import Icon from 'components/common/AppIcon';
 import Input from 'components/ui/Input';
 import Button from 'components/ui/Button';
 import { CachedCountry } from '../types';
 
+/**
+ * Props for the CachedCountryList component.
+ * @interface CachedCountryListProps
+ */
 interface CachedCountryListProps {
+  /** Array of countries available in the offline cache. */
   countries: CachedCountry[];
+  /** Additional CSS classes for the container. */
   className?: string;
 }
 
+/**
+ * Renders a list of countries available in the offline cache.
+ * Provides searching within the cache, expandable regions, and navigation to details.
+ *
+ * @component
+ * @param {CachedCountryListProps} props - The props for the CachedCountryList component.
+ * @returns {JSX.Element} The rendered list of cached countries.
+ */
 const CachedCountryList = ({ countries, className = '' }: CachedCountryListProps) => {
   const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState('');
@@ -35,7 +49,7 @@ const CachedCountryList = ({ countries, className = '' }: CachedCountryListProps
   };
 
   const handleCountryClick = (country: CachedCountry) => {
-    navigate(`/country-timezone-details?country=${country.code.toLowerCase()}`, { 
+    navigate('/country-timezone-details', { 
       state: { 
         country: {
           name: country.name,
@@ -215,3 +229,5 @@ const CachedCountryList = ({ countries, className = '' }: CachedCountryListProps
 };
 
 export default CachedCountryList;
+
+

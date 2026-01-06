@@ -2,6 +2,14 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import Button from 'components/ui/Button';
 
+/**
+ * The 404 Not Found page component.
+ * Provides clear messaging when a user navigates to a non-existent route,
+ * along with navigation options to return home or go back.
+ *
+ * @component
+ * @returns {JSX.Element} The rendered 404 page.
+ */
 const NotFound: React.FC = () => {
   const navigate = useNavigate();
 
@@ -52,3 +60,5 @@ const NotFound: React.FC = () => {
 };
 
 export default NotFound;
+
+

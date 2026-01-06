@@ -1,13 +1,28 @@
 import React, { useState, useEffect } from 'react';
-import Icon from 'components/AppIcon';
+import Icon from 'components/common/AppIcon';
 import Button from 'components/ui/Button';
 import { GeolocationData } from '../types';
 
+/**
+ * Props for the GeolocationCard component.
+ * @interface GeolocationCardProps
+ */
 interface GeolocationCardProps {
+  /** Callback triggered when location data is successfully updated. */
   onLocationUpdate?: (data: GeolocationData) => void;
+  /** Additional CSS classes for the container. */
   className?: string;
 }
 
+/**
+ * Renders a card that allows users to request and view their current geolocation data.
+ * Displays coordinates, detected city/country, and local time with real-time updates.
+ * Handles permission requests and error states gracefully.
+ *
+ * @component
+ * @param {GeolocationCardProps} props - The props for the GeolocationCard component.
+ * @returns {JSX.Element} The rendered geolocation card.
+ */
 const GeolocationCard = ({ onLocationUpdate, className = '' }: GeolocationCardProps) => {
   const [locationData, setLocationData] = useState<GeolocationData | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -209,3 +224,5 @@ const GeolocationCard = ({ onLocationUpdate, className = '' }: GeolocationCardPr
 };
 
 export default GeolocationCard;
+
+

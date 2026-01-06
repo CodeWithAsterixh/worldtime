@@ -1,7 +1,15 @@
 import React from 'react';
 import { ThemeToggleProps } from '../types';
-import Icon from 'components/AppIcon';
+import Icon from 'components/common/AppIcon';
 
+/**
+ * A component that toggles between light and dark themes.
+ * Displays an icon and a toggle switch to control the application's appearance.
+ *
+ * @component
+ * @param {ThemeToggleProps} props - The props for the ThemeToggle component.
+ * @returns {JSX.Element} The rendered theme toggle.
+ */
 const ThemeToggle = ({ theme, onThemeChange }: ThemeToggleProps) => {
   const handleToggle = () => {
     onThemeChange(theme === 'light' ? 'dark' : 'light');
@@ -41,3 +49,5 @@ const ThemeToggle = ({ theme, onThemeChange }: ThemeToggleProps) => {
 };
 
 export default ThemeToggle;
+
+

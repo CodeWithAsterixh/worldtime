@@ -1,14 +1,29 @@
 import React, { useState, useMemo } from 'react';
-import Icon from 'components/AppIcon';
+import Icon from 'components/common/AppIcon';
 import Input from 'components/ui/Input';
 import { SearchResult } from '../types';
 
+/**
+ * Props for the OfflineSearchInterface component.
+ * @interface OfflineSearchInterfaceProps
+ */
 interface OfflineSearchInterfaceProps {
+  /** Array of search results currently in the offline cache. */
   cachedData: SearchResult[];
+  /** Callback triggered when a search result is selected. */
   onResultSelect?: (result: SearchResult) => void;
+  /** Additional CSS classes for the container. */
   className?: string;
 }
 
+/**
+ * A search interface designed for offline use, querying local cached data.
+ * Features real-time filtering, result highlighting, and a performance-optimized dropdown.
+ *
+ * @component
+ * @param {OfflineSearchInterfaceProps} props - The props for the OfflineSearchInterface component.
+ * @returns {JSX.Element} The rendered offline search interface.
+ */
 const OfflineSearchInterface = ({ 
   cachedData, 
   onResultSelect, 
@@ -42,7 +57,8 @@ const OfflineSearchInterface = ({
   const highlightMatch = (text: string, query: string) => {
     if (!query.trim()) return text;
     
-    const regex = new RegExp(`(${query})`, 'gi');
+    const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const regex = new RegExp(`(${escapedQuery})`, 'gi');
     const parts = text.split(regex);
     
     return parts.map((part, index) => 
@@ -154,3 +170,5 @@ const OfflineSearchInterface = ({
 };
 
 export default OfflineSearchInterface;
+
+

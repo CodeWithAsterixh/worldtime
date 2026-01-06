@@ -1,8 +1,17 @@
 import React from 'react';
-import Icon from 'components/AppIcon';
+import Icon from 'components/common/AppIcon';
 import { RegionSectionProps } from '../types';
 import TimezoneCard from './TimezoneCard';
 
+/**
+ * Renders a section for a specific geographic region (state, province, etc.).
+ * Displays the region's name, type, and count of timezones.
+ * Can be expanded to show individual `TimezoneCard` components for each timezone in the region.
+ *
+ * @component
+ * @param {RegionSectionProps} props - The props for the RegionSection component.
+ * @returns {JSX.Element} The rendered region section.
+ */
 const RegionSection = ({ region, isExpanded, onToggle }: RegionSectionProps) => {
   const getRegionIcon = (type: string) => {
     switch (type) {
@@ -74,3 +83,5 @@ const RegionSection = ({ region, isExpanded, onToggle }: RegionSectionProps) => 
 };
 
 export default RegionSection;
+
+

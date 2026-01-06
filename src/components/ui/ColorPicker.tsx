@@ -1,15 +1,32 @@
 import React, { useState, useRef, useEffect } from 'react';
-import Icon from '../AppIcon';
+import Icon from '../common/AppIcon';
 import Button from './Button';
 
+/**
+ * Props for the ColorPicker component.
+ * @interface ColorPickerProps
+ */
 interface ColorPickerProps {
+  /** The current hex color value (e.g., "#ffffff"). */
   value: string;
+  /** Callback function triggered when the color changes. */
   onChange: (color: string) => void;
+  /** Optional label text to display above the picker. */
   label?: string;
+  /** Whether the color picker is interactive. */
   disabled?: boolean;
+  /** Additional CSS classes to apply to the container. */
   className?: string;
 }
 
+/**
+ * A custom color picker component that allows users to select colors via HSL sliders.
+ * Displays a color preview and allows manual hex input.
+ *
+ * @component
+ * @param {ColorPickerProps} props - The props for the ColorPicker component.
+ * @returns {JSX.Element} The rendered color picker.
+ */
 const ColorPicker: React.FC<ColorPickerProps> = ({
   value,
   onChange,
@@ -279,3 +296,6 @@ const ColorPicker: React.FC<ColorPickerProps> = ({
 };
 
 export default ColorPicker;
+
+
+

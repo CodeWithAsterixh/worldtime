@@ -1,6 +1,13 @@
 import React from 'react';
-import Icon from 'components/AppIcon';
+import Icon from 'components/common/AppIcon';
 
+/**
+ * A component that renders a loading skeleton for the country details page.
+ * Provides visual feedback while data is being fetched, maintaining layout structure.
+ *
+ * @component
+ * @returns {JSX.Element} The rendered loading state.
+ */
 const LoadingState = () => {
   return (
     <div className="min-h-screen bg-background">
@@ -12,7 +19,7 @@ const LoadingState = () => {
             <div className="h-6 w-24 bg-muted rounded" />
           </div>
           
-          <div className="grid grid-cols-1 lg:grid-cols-[repeat(auto-fit,_minmax(30rem,1fr))] gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div className="lg:col-span-2">
               <div className="flex items-start space-x-4 mb-4">
                 <div className="w-16 h-12 bg-muted rounded" />
@@ -76,3 +83,5 @@ const LoadingState = () => {
 };
 
 export default LoadingState;
+
+

@@ -1,8 +1,17 @@
 import React from 'react';
-import Icon from 'components/AppIcon';
+import Icon from 'components/common/AppIcon';
 import { TimezoneCardProps } from '../types';
 import TimeDisplay from './TimeDisplay';
 
+/**
+ * Renders a card displaying information about a specific timezone.
+ * Includes timezone name, abbreviation, offset, DST status, and a real-time clock.
+ * Optionally supports an expanded view for more details.
+ *
+ * @component
+ * @param {TimezoneCardProps} props - The props for the TimezoneCard component.
+ * @returns {JSX.Element} The rendered timezone card.
+ */
 const TimezoneCard = ({ 
   timezone, 
   regionName, 
@@ -86,3 +95,5 @@ const TimezoneCard = ({
 };
 
 export default TimezoneCard;
+
+

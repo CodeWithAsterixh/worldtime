@@ -1,58 +1,20 @@
 import React, { useState } from 'react';
-import { ColorSchemePickerProps, ColorSchemeOption } from '../types';
-import Icon from 'components/AppIcon';
+import { ColorSchemePickerProps } from '../types';
+import Icon from 'components/common/AppIcon';
 import Button from 'components/ui/Button';
 import ColorPicker from 'components/ui/ColorPicker';
 import ContrastTool from 'components/ui/ContrastTool';
 import Modal from 'components/ui/Modal';
+import { COLOR_SCHEMES } from '../constants';
 
-const colorSchemeOptions: ColorSchemeOption[] = [
-  {
-    id: 'blue',
-    name: 'Ocean Blue',
-    primary: '#2563EB',
-    accent: '#F59E0B',
-    preview: {
-      background: '#F8FAFC',
-      text: '#1E293B',
-      border: '#E2E8F0',
-    },
-  },
-  {
-    id: 'green',
-    name: 'Forest Green',
-    primary: '#10B981',
-    accent: '#8B5CF6',
-    preview: {
-      background: '#F0FDF4',
-      text: '#14532D',
-      border: '#BBF7D0',
-    },
-  },
-  {
-    id: 'purple',
-    name: 'Royal Purple',
-    primary: '#8B5CF6',
-    accent: '#F59E0B',
-    preview: {
-      background: '#FAF5FF',
-      text: '#581C87',
-      border: '#DDD6FE',
-    },
-  },
-  {
-    id: 'orange',
-    name: 'Sunset Orange',
-    primary: '#EA580C',
-    accent: '#06B6D4',
-    preview: {
-      background: '#FFF7ED',
-      text: '#9A3412',
-      border: '#FDBA74',
-    },
-  },
-];
-
+/**
+ * A component that allows users to select from predefined color schemes or define custom colors.
+ * Manages theme variables in the DOM and provides tools for accessibility checking.
+ *
+ * @component
+ * @param {ColorSchemePickerProps} props - The props for the ColorSchemePicker component.
+ * @returns {JSX.Element} The rendered color scheme picker.
+ */
 const ColorSchemePicker = ({ selectedScheme, onSchemeChange }: ColorSchemePickerProps) => {
   const [customPrimaryColor, setCustomPrimaryColor] = useState('#2563EB');
   const [customSecondaryColor, setCustomSecondaryColor] = useState('#6B7280');
@@ -135,13 +97,13 @@ const ColorSchemePicker = ({ selectedScheme, onSchemeChange }: ColorSchemePicker
         {!isCustomMode ? (
           // Preset Color Schemes
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {colorSchemeOptions.map((option) => (
+            {COLOR_SCHEMES.map((option) => (
               <button
                 key={option.id}
                 onClick={() => handlePresetSelect(option.id)}
                 className={`p-4 border-2 rounded-lg transition-all text-left hover:shadow-elevation-md ${
                   selectedScheme === option.id && !isCustomMode
-                    ? 'border-primary bg-primary/5' :'border-border bg-surface hover:border-primary/20'
+                    ? 'border-primary bg-primary/5' : 'border-border bg-surface hover:border-primary/20'
                 }`}
               >
                 <div className="flex items-center justify-between mb-3">

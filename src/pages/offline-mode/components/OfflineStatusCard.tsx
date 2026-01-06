@@ -1,14 +1,30 @@
 import React from 'react';
-import Icon from 'components/AppIcon';
+import Icon from 'components/common/AppIcon';
 import Button from 'components/ui/Button';
 import { OfflineStatus } from '../types';
 
+/**
+ * Props for the OfflineStatusCard component.
+ * @interface OfflineStatusCardProps
+ */
 interface OfflineStatusCardProps {
+  /** The current offline status of the application. */
   status: OfflineStatus;
+  /** Callback triggered when the user requests a connection retry. */
   onRetry: () => void;
+  /** Additional CSS classes for the container. */
   className?: string;
 }
 
+/**
+ * Renders a card informing the user that they are offline.
+ * Displays connection metrics (last online, retry attempts), available offline features,
+ * and provides a retry action.
+ *
+ * @component
+ * @param {OfflineStatusCardProps} props - The props for the OfflineStatusCard component.
+ * @returns {JSX.Element} The rendered offline status card.
+ */
 const OfflineStatusCard = ({ status, onRetry, className = '' }: OfflineStatusCardProps) => {
   const formatLastOnline = (date: Date | null) => {
     if (!date) return 'Unknown';
@@ -109,3 +125,5 @@ const OfflineStatusCard = ({ status, onRetry, className = '' }: OfflineStatusCar
 };
 
 export default OfflineStatusCard;
+
+

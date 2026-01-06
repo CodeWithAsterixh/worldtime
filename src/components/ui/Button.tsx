@@ -2,7 +2,7 @@ import React from 'react';
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../utils/cn";
-import Icon from '../AppIcon';
+import Icon from '../common/AppIcon';
 import * as LucideIcons from 'lucide-react';
 
 const buttonVariants = cva(
@@ -36,17 +36,41 @@ const buttonVariants = cva(
     }
 );
 
+/**
+ * Props for the Button component.
+ * @interface ButtonProps
+ * @extends {React.ButtonHTMLAttributes<HTMLButtonElement>}
+ * @extends {VariantProps<typeof buttonVariants>}
+ */
 export interface ButtonProps
     extends React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {
+    /** Whether to render as a child component (using Radix UI Slot). */
     asChild?: boolean;
+    /** Whether the button is in a loading state. */
     loading?: boolean;
+    /** Optional icon name from Lucide library to display. */
     iconName?: string | keyof typeof LucideIcons | null;
+    /** Position of the icon relative to children text. Defaults to 'left'. */
     iconPosition?: 'left' | 'right';
+    /** Custom size for the icon. If not provided, it's mapped from button size. */
     iconSize?: number | null;
+    /** Whether the button should take up the full width of its container. */
     fullWidth?: boolean;
 }
 
+/**
+ * A versatile button component with multiple variants, sizes, and icon support.
+ * Built with `class-variance-authority` for styling and Radix UI `Slot` for flexibility.
+ *
+ * @component
+ * @example
+ * ```tsx
+ * <Button variant="primary" size="lg" iconName="Plus" iconPosition="left">
+ *   Add Item
+ * </Button>
+ * ```
+ */
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(({
     className,
     variant,
@@ -181,3 +205,6 @@ Button.displayName = "Button";
 
 export { Button, buttonVariants };
 export default Button;
+
+
+

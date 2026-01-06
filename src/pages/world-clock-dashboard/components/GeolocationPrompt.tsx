@@ -1,8 +1,16 @@
 import React from 'react';
 import { GeolocationPromptProps } from '../types';
-import Icon from 'components/AppIcon';
+import Icon from 'components/common/AppIcon';
 import Button from 'components/ui/Button';
 
+/**
+ * A modal prompt that asks the user for geolocation permissions.
+ * Explains the benefits of enabling location services and provides clear actions.
+ *
+ * @component
+ * @param {GeolocationPromptProps} props - The props for the GeolocationPrompt component.
+ * @returns {JSX.Element | null} The rendered prompt or null if not visible.
+ */
 const GeolocationPrompt = ({ 
   onAccept, 
   onDecline, 
@@ -23,7 +31,7 @@ const GeolocationPrompt = ({
           </h3>
           
           <p className="text-muted-foreground text-sm leading-relaxed">
-            Allow WorldTimeSage to access your location to show your local timezone and provide personalized timezone suggestions.
+            Allow WorldTime Pro to access your location to show your local timezone and provide personalized timezone suggestions.
           </p>
         </div>
 
@@ -85,3 +93,5 @@ const GeolocationPrompt = ({
 };
 
 export default GeolocationPrompt;
+
+

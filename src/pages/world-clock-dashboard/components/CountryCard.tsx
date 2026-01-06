@@ -2,9 +2,19 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CountryCardProps } from '../types';
 import ClockDisplay from './ClockDisplay';
-import Icon from 'components/AppIcon';
+import Icon from 'components/common/AppIcon';
 import Button from 'components/ui/Button';
 
+/**
+ * Renders a card for a country in the dashboard.
+ * Displays the country's flag, name, region, and its primary timezone's current time.
+ * Supports highlighting search query matches in the country name.
+ * Navigates to the country's detail page on click.
+ *
+ * @component
+ * @param {CountryCardProps} props - The props for the CountryCard component.
+ * @returns {JSX.Element} The rendered country card.
+ */
 const CountryCard = ({ 
   country, 
   onSelect, 
@@ -30,7 +40,7 @@ const CountryCard = ({
 
   const handleCardClick = () => {
     onSelect(country);
-    navigate(`/country-timezone-details?country=${country.code.toLowerCase()}`, { state: { country } });
+    navigate('/country-timezone-details', { state: { country } });
   };
 
   // Add safety checks for country data
@@ -95,6 +105,7 @@ const CountryCard = ({
 
       <div className="text-center mb-4">
         <ClockDisplay
+          time={primaryTimezone.currentTime}
           timezone={primaryTimezone.name}
           showSeconds={false}
           className="mb-2"
@@ -123,8 +134,25 @@ const CountryCard = ({
           </div>
         </div>
       )}
+
+      {hasMultipleTimezones && (
+        <div className="mt-3 pt-3 border-t border-border">
+          <Button
+            variant="ghost"
+            size="sm"
+            className="w-full text-accent hover:text-accent-foreground hover:bg-accent/10"
+            iconName="Clock"
+            iconPosition="left"
+            iconSize={14}
+          >
+            View all {country.timezones.length} timezones
+          </Button>
+        </div>
+      )}
     </div>
   );
 };
 
 export default CountryCard;
+
+

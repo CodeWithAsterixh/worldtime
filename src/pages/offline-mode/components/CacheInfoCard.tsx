@@ -1,12 +1,26 @@
 import React from 'react';
-import Icon from 'components/AppIcon';
+import Icon from 'components/common/AppIcon';
 import { CacheInfo } from '../types';
 
+/**
+ * Props for the CacheInfoCard component.
+ * @interface CacheInfoCardProps
+ */
 interface CacheInfoCardProps {
+  /** Detailed information about the offline cache status. */
   cacheInfo: CacheInfo;
+  /** Additional CSS classes for the container. */
   className?: string;
 }
 
+/**
+ * Renders a card displaying information about the application's offline cache.
+ * Shows total records, cache size, status (Valid/Expired), and last update time.
+ *
+ * @component
+ * @param {CacheInfoCardProps} props - The props for the CacheInfoCard component.
+ * @returns {JSX.Element} The rendered cache info card.
+ */
 const CacheInfoCard = ({ cacheInfo, className = '' }: CacheInfoCardProps) => {
   const formatCacheDate = (date: Date | null) => {
     if (!date) return 'No cache available';
@@ -100,3 +114,5 @@ const CacheInfoCard = ({ cacheInfo, className = '' }: CacheInfoCardProps) => {
 };
 
 export default CacheInfoCard;
+
+

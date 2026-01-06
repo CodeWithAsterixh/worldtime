@@ -1,144 +1,48 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { Helmet } from "react-helmet";
-import { useLocation, useSearchParams } from "react-router-dom";
-import Header from "components/ui/Header";
+import Header from "components/layout/Header";
 import SearchInterface from "components/ui/SearchInterface";
-import BreadcrumbNavigation from "components/ui/BreadcrumbNavigation";
-import OfflineStatusBanner from "components/ui/OfflineStatusBanner";
+import BreadcrumbNavigation from "components/layout/BreadcrumbNavigation";
+import OfflineStatusBanner from "components/layout/OfflineStatusBanner";
+import Navbar from "components/layout/Navbar";
+
 import CountryHeader from "./components/CountryHeader";
 import RegionSection from "./components/RegionSection";
 import LoadingState from "./components/LoadingState";
 import ErrorState from "./components/ErrorState";
-import CountryInfoCard from "./components/CountryInfoCard";
-import CountryStatsCard from "./components/CountryStatsCard";
-import CountryMapCard from "./components/CountryMapCard";
-import CountryCodesCard from "./components/CountryCodesCard";
-import { CountryTimezoneData, LoadingState as LoadingStateType } from "./types";
-import Navbar from "components/ui/Navbar";
-import { Country } from "pages/world-clock-dashboard/types";
+import { useCountryTimezoneDetails } from "./hooks/useCountryTimezoneDetails";
 
+/**
+ * A detailed view page that displays comprehensive timezone information for a specific country.
+ * Organizes timezones by geographic region and provides additional country metadata.
+ * 
+ * This component is now focused on layout and presentation, delegating logic to 
+ * the useCountryTimezoneDetails custom hook.
+ * 
+ * @component
+ * @returns {JSX.Element} The rendered country timezone details page.
+ */
 const CountryTimezoneDetails = () => {
-  const location = useLocation();
-  const {country} = (location.state || {}) as {country?:Country};
-  const [searchParams] = useSearchParams();
-  const [countryData, setCountryData] = useState<CountryTimezoneData | null>(
-    null
-  );
-  const [expandedRegions, setExpandedRegions] = useState<Set<string>>(
-    new Set()
-  );
-  const [loadingState, setLoadingState] = useState<LoadingStateType>({
-    isLoading: true,
-    error: null,
-    lastUpdated: null,
-  });
-
-  // Add this block - Mock handler functions for required component props
-  const handleSearch = (query: string) => {
-    // Search functionality would be implemented here
-    console.log("Search:", query);
-  };
-
-  const handleResultSelect = (result: any) => {
-    // Result selection would be implemented here
-    console.log("Selected:", result);
-  };
-
-  const handleOfflineRetry = () => {
-    // Offline retry functionality would be implemented here
-    window.location.reload();
-  };
-  // End of added block
-
-  useEffect(() => {
-    const loadCountryData = async () => {
-      setLoadingState({ isLoading: true, error: null, lastUpdated: null });
-
-      try {
-        let countryCode = country?.code || searchParams.get("country");
-
-        if (!countryCode) {
-          // Try to get user's location if no country code is provided
-          try {
-            const position = await new Promise<GeolocationPosition>((resolve, reject) => {
-              if (!navigator.geolocation) {
-                reject(new Error("Geolocation not supported"));
-                return;
-              }
-              navigator.geolocation.getCurrentPosition(resolve, reject, {
-                timeout: 10000,
-                enableHighAccuracy: false
-              });
-            });
-
-
-            // Use reverse geocoding to get country code from coordinates
-            const response = await fetch(
-              `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${position.coords.latitude}&longitude=${position.coords.longitude}&localityLanguage=en`
-            );
-
-
-
-            const locationData = await response.json();
-            countryCode = locationData.countryCode?.toLowerCase();
-          } catch (geoError) {
-            throw new Error("No country code provided and unable to determine location. Please provide a country code or allow location access.");
-          }
-        }
-
-        // Always fetch detailed data from API for consistency
-        const { fetchCountryByCode } = await import("../../utils/restCountries");
-        const data = await fetchCountryByCode(countryCode!);
-
-        setCountryData(data);
-        setLoadingState({
-          isLoading: false,
-          error: null,
-          lastUpdated: new Date(),
-        });
-
-        // Expand first region by default
-        setExpandedRegions(new Set([data.regions[0]?.id]));
-      } catch (error) {
-        setLoadingState({
-          isLoading: false,
-          error:
-            error instanceof Error ? error.message : "Unknown error occurred",
-          lastUpdated: null,
-        });
-      }
-    };
-
-    loadCountryData();
-  }, [searchParams, country]);
-
-  const handleRetry = () => {
-    setCountryData(null);
-    setExpandedRegions(new Set());
-    // Trigger reload
-    window.location.reload();
-  };
+  const {
+    countryData,
+    expandedRegions,
+    loadingState,
+    toggleRegion,
+    handleRetry,
+    handleSearch,
+    handleResultSelect,
+    handleOfflineRetry
+  } = useCountryTimezoneDetails();
 
   const handleBack = () => {
-    // This will be handled by CountryHeader component
-  };
-  const toggleRegion = (regionId: string) => {
-    setExpandedRegions((prev) => {
-      const newSet = new Set(prev);
-      if (newSet.has(regionId)) {
-        newSet.delete(regionId);
-      } else {
-        newSet.add(regionId);
-      }
-      return newSet;
-    });
+    // This will be handled by CountryHeader component internally or via navigation
   };
 
   if (loadingState.isLoading) {
     return (
       <>
         <Helmet>
-          <title>Loading Timezone Details - WorldTimeSage</title>
+          <title>Loading Timezone Details - WorldTime Pro</title>
           <meta
             name="description"
             content="Loading detailed timezone information for the selected country"
@@ -159,7 +63,7 @@ const CountryTimezoneDetails = () => {
     return (
       <>
         <Helmet>
-          <title>Error Loading Timezone Details - WorldTimeSage</title>
+          <title>Error Loading Timezone Details - WorldTime Pro</title>
           <meta
             name="description"
             content="Error occurred while loading timezone information"
@@ -180,7 +84,7 @@ const CountryTimezoneDetails = () => {
     return (
       <>
         <Helmet>
-          <title>Country Not Found - WorldTimeSage</title>
+          <title>Country Not Found - WorldTime Pro</title>
           <meta
             name="description"
             content="The requested country timezone information could not be found"
@@ -200,12 +104,11 @@ const CountryTimezoneDetails = () => {
   return (
     <>
       <Helmet>
-        <title>{countryData.name} Timezone Details - WorldTimeSage</title>
+        <title>{countryData.name} Timezone Details - WorldTime Pro</title>
         <meta
           name="description"
           content={`Detailed timezone information for ${countryData.name} including ${countryData.totalTimezones} different time zones across all regions and states`}
         />
-
         <meta
           name="keywords"
           content={`${countryData.name}, timezone, world clock, time zones, ${countryData.code}, GMT offset`}
@@ -215,7 +118,7 @@ const CountryTimezoneDetails = () => {
       <Header />
       <Navbar />
 
-      <div className="pb-8 lg:pl-72 w-full">
+      <div className="w-full">
         <SearchInterface
           onSearch={handleSearch}
           onResultSelect={handleResultSelect}
@@ -230,18 +133,6 @@ const CountryTimezoneDetails = () => {
 
             <CountryHeader country={countryData} onBack={handleBack} />
 
-            {/* Country Information Cards */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-              <CountryInfoCard country={countryData} />
-              <CountryStatsCard country={countryData} />
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-              <CountryMapCard country={countryData} />
-              <CountryCodesCard country={countryData} />
-            </div>
-
-            {/* Timezone Information */}
             <div className="space-y-6">
               <div className="flex items-center justify-between">
                 <h2 className="text-xl font-semibold text-foreground">

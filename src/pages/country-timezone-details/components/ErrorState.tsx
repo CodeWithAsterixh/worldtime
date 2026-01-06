@@ -1,13 +1,27 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import Icon from 'components/AppIcon';
+import Icon from 'components/common/AppIcon';
 import Button from 'components/ui/Button';
 
+/**
+ * Props for the ErrorState component.
+ * @interface ErrorStateProps
+ */
 interface ErrorStateProps {
+  /** The error message to display. */
   error: string;
+  /** Callback triggered when the user requests a retry. */
   onRetry: () => void;
 }
 
+/**
+ * A component that renders a user-friendly error state for the country details page.
+ * Displays the specific error message, troubleshooting tips, and action buttons.
+ *
+ * @component
+ * @param {ErrorStateProps} props - The props for the ErrorState component.
+ * @returns {JSX.Element} The rendered error state.
+ */
 const ErrorState = ({ error, onRetry }: ErrorStateProps) => {
   const navigate = useNavigate();
 
@@ -87,3 +101,5 @@ const ErrorState = ({ error, onRetry }: ErrorStateProps) => {
 };
 
 export default ErrorState;
+
+

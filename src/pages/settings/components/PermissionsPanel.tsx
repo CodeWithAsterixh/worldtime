@@ -1,30 +1,15 @@
-import Icon from 'components/AppIcon';
+import Icon from 'components/common/AppIcon';
 import { PermissionToggleProps } from '../types';
+import { PERMISSION_CONFIG } from '../constants';
 
-const permissionConfig = [
-  {
-    key: 'location' as const,
-    icon: 'MapPin',
-    title: 'Location Access',
-    description: 'Automatically detect your timezone and show local time',
-    warningText: 'Required for automatic timezone detection',
-  },
-  {
-    key: 'notifications' as const,
-    icon: 'Bell',
-    title: 'Notifications',
-    description: 'Receive alerts for timezone changes and updates',
-    warningText: 'Enable to receive important time zone notifications',
-  },
-  {
-    key: 'offlineStorage' as const,
-    icon: 'HardDrive',
-    title: 'Offline Storage',
-    description: 'Store timezone data locally for offline access',
-    warningText: 'Required for offline functionality',
-  },
-];
-
+/**
+ * A panel that allows users to manage application-level permissions.
+ * Handles requests for browser-level permissions like location and notifications.
+ *
+ * @component
+ * @param {PermissionToggleProps} props - The props for the PermissionsPanel component.
+ * @returns {JSX.Element} The rendered permissions panel.
+ */
 const PermissionsPanel = ({ permissions, onPermissionChange }: PermissionToggleProps) => {
   const handlePermissionRequest = async (permission: keyof typeof permissions) => {
     try {
@@ -60,7 +45,7 @@ const PermissionsPanel = ({ permissions, onPermissionChange }: PermissionToggleP
       </div>
 
       <div className="space-y-3">
-        {permissionConfig.map((config) => {
+        {PERMISSION_CONFIG.map((config) => {
           const isEnabled = permissions[config.key];
           
           return (
@@ -114,3 +99,5 @@ const PermissionsPanel = ({ permissions, onPermissionChange }: PermissionToggleP
 };
 
 export default PermissionsPanel;
+
+

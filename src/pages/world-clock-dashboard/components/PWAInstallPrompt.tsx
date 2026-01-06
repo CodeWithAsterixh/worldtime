@@ -1,8 +1,16 @@
 import React from 'react';
 import { PWAInstallPromptProps } from '../types';
-import Icon from 'components/AppIcon';
+import Icon from 'components/common/AppIcon';
 import Button from 'components/ui/Button';
 
+/**
+ * A floating prompt that encourages the user to install the application as a PWA.
+ * Highlights key benefits like offline access and a native-like experience.
+ *
+ * @component
+ * @param {PWAInstallPromptProps} props - The props for the PWAInstallPrompt component.
+ * @returns {JSX.Element | null} The rendered prompt or null if not visible.
+ */
 const PWAInstallPrompt = ({ 
   onInstall, 
   onDismiss, 
@@ -20,7 +28,7 @@ const PWAInstallPrompt = ({
           
           <div className="flex-1 min-w-0">
             <h4 className="font-semibold text-foreground text-sm mb-1">
-              Install WorldTimeSage
+              Install WorldTime Pro
             </h4>
             <p className="text-xs text-muted-foreground mb-3 leading-relaxed">
               Add to your home screen for quick access to world clocks, even when offline.
@@ -82,3 +90,5 @@ const PWAInstallPrompt = ({
 };
 
 export default PWAInstallPrompt;
+
+
