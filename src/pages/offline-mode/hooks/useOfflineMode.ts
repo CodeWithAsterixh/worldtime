@@ -20,7 +20,7 @@ import {
  * away from the UI components.
  * 
  * Logic handled:
- * - Monitoring browser online/offline status via window events.
+ * - Monitoring browser online/offline status via globalThis.window events.
  * - Managing offline status state (connection attempts, last online time).
  * - Simulating connection retry logic.
  * - Providing access to cached country data and derived search results.
@@ -74,12 +74,12 @@ export const useOfflineMode = () => {
       }));
     };
 
-    window.addEventListener("online", handleOnline);
-    window.addEventListener("offline", handleOffline);
+    globalThis.window.addEventListener("online", handleOnline);
+    globalThis.window.addEventListener("offline", handleOffline);
 
     return () => {
-      window.removeEventListener("online", handleOnline);
-      window.removeEventListener("offline", handleOffline);
+      globalThis.window.removeEventListener("online", handleOnline);
+      globalThis.window.removeEventListener("offline", handleOffline);
     };
   }, []);
 

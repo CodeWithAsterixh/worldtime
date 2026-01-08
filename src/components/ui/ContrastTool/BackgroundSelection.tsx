@@ -13,10 +13,10 @@ const BackgroundSelection: React.FC<BackgroundSelectionProps> = ({
 }) => {
   return (
     <div className="space-y-3">
-      <label className="text-sm font-medium text-foreground">Target Background</label>
+      <label htmlFor="background-type" className="text-sm font-medium text-foreground">Target Background</label>
       <div className="flex space-x-2">
         <Button
-          variant={backgroundType === 'light' ? 'primary' : 'outline'}
+          variant={backgroundType === 'light' ? 'default' : 'outline'}
           size="sm"
           onClick={() => onBackgroundTypeChange('light')}
           iconName="Sun"
@@ -26,7 +26,7 @@ const BackgroundSelection: React.FC<BackgroundSelectionProps> = ({
           Light
         </Button>
         <Button
-          variant={backgroundType === 'dark' ? 'primary' : 'outline'}
+          variant={backgroundType === 'dark' ? 'default' : 'outline'}
           size="sm"
           onClick={() => onBackgroundTypeChange('dark')}
           iconName="Moon"

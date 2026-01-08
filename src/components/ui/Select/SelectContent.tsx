@@ -1,8 +1,7 @@
+import { Search } from 'lucide-react';
 import React from 'react';
-import { useSelectContext } from './SelectContext';
-import { cn } from '../../../utils/cn';
-import { Search, Check } from 'lucide-react';
 import Input from '../Input';
+import { useSelectContext } from './SelectContext';
 
 interface SelectContentProps {
   searchable?: boolean;
@@ -14,7 +13,7 @@ interface SelectContentProps {
  * Handles searching and rendering the list of options.
  */
 export const SelectContent: React.FC<SelectContentProps> = ({ searchable, children }) => {
-  const { isOpen, searchTerm, setSearchTerm, options } = useSelectContext();
+  const { isOpen, searchTerm, setSearchTerm } = useSelectContext();
 
   if (!isOpen) return null;
 

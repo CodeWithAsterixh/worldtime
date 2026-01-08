@@ -89,7 +89,7 @@ export const useCountryTimezoneDetails = () => {
   const handleRetry = () => {
     setCountryData(null);
     setExpandedRegions(new Set());
-    window.location.reload();
+    globalThis.window.location.reload();
   };
 
   /**
@@ -119,7 +119,7 @@ export const useCountryTimezoneDetails = () => {
   };
 
   const handleOfflineRetry = () => {
-    window.location.reload();
+    globalThis.window.location.reload();
   };
 
   return {

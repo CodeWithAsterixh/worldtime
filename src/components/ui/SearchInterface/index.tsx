@@ -160,7 +160,7 @@ const SearchInterface = ({
     
     return parts.map((part, index) => 
       regex.test(part) ? (
-        <mark key={index} className="bg-accent/30 text-accent-foreground rounded px-0.5">
+        <mark key={index+1} className="bg-accent/30 text-accent-foreground rounded px-0.5">
           {part}
         </mark>
       ) : part

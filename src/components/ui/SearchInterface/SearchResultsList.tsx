@@ -31,7 +31,7 @@ const SearchResultsList: React.FC<SearchResultsListProps> = ({
   return (
     <div className="absolute top-full left-0 right-0 mt-2 bg-surface border border-border rounded-lg shadow-elevation-lg max-h-80 overflow-y-auto">
       <div className="px-4 py-2 text-xs text-muted-foreground border-b border-border bg-muted/30">
-        {results.length} result{results.length !== 1 ? 's' : ''} found
+        {results.length} result{results.length === 1 ? '' : 's'} found
       </div>
       {results.map((result, index) => (
         <SearchResultItem

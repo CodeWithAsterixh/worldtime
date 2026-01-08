@@ -140,9 +140,9 @@ const CountryTimezoneDetails = () => {
                 </h2>
                 <div className="text-sm text-muted-foreground">
                   {countryData.regions.length} region
-                  {countryData.regions.length !== 1 ? "s" : ""} &bull;
+                  {countryData.regions.length === 1 ? "" : "s"} &bull;
                   {countryData.totalTimezones} timezone
-                  {countryData.totalTimezones !== 1 ? "s" : ""}
+                  {countryData.totalTimezones === 1 ? "" : "s"}
                 </div>
               </div>
 

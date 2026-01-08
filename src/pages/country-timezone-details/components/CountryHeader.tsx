@@ -73,7 +73,7 @@ const CountryHeader = ({ country, onBack }: CountryHeaderProps) => {
                   {country.code}
                 </span>
                 <span>•</span>
-                <span>{country.totalTimezones} timezone{country.totalTimezones !== 1 ? 's' : ''}</span>
+                <span>{country.totalTimezones} timezone{country.totalTimezones === 1 ? '' : 's'}</span>
               </div>
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">

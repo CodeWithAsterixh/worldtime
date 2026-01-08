@@ -31,7 +31,7 @@ const CountryCard = ({
     
     return parts.map((part, index) => 
       regex.test(part) ? (
-        <mark key={index} className="bg-accent/30 text-accent-foreground rounded px-0.5">
+        <mark key={index+1} className="bg-accent/30 text-accent-foreground rounded px-0.5">
           {part}
         </mark>
       ) : part
@@ -75,7 +75,7 @@ const CountryCard = ({
     >
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center space-x-3">
-          <span className="text-2xl" role="img" aria-label={`${country?.name || 'Country'} flag`}>
+          <span className="text-2xl">
             {country?.flag || '🌍'}
           </span>
           <div>

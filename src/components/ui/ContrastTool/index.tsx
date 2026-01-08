@@ -88,7 +88,7 @@ const ContrastTool: React.FC<ContrastToolProps> = ({
               const contrast = meetsWCAGStandards(color, targetBackground);
               return (
                 <button
-                  key={index}
+                  key={index+1}
                   onClick={() => handleSecondarySelect(color)}
                   className={`p-2 border rounded-lg transition-all hover:scale-105 ${
                     selectedSecondary === color 

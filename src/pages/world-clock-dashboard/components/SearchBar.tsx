@@ -46,6 +46,7 @@ const SearchBar = ({
     inputRef.current?.focus();
   };
 
+  const resPlural = resultCount === 1 ? '' : 's'
   return (
     <div className="sticky top-16 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
       <div className="max-w-7xl mx-auto px-4 py-6 lg:px-6">
@@ -93,7 +94,7 @@ const SearchBar = ({
               <div className="flex items-center space-x-2 text-muted-foreground">
                 <Icon name="Filter" size={16} />
                 <span>
-                  {isSearching ? 'Searching...' : `${resultCount} result${resultCount !== 1 ? 's' : ''} found`}
+                  {isSearching ? 'Searching...' : `${resultCount} result${resPlural} found`}
                 </span>
               </div>
               

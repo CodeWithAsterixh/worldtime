@@ -30,12 +30,12 @@ const Header = ({ className = '' }: HeaderProps) => {
     const handleOnline = () => setIsOffline(false);
     const handleOffline = () => setIsOffline(true);
 
-    window.addEventListener('online', handleOnline);
-    window.addEventListener('offline', handleOffline);
+    globalThis.window.addEventListener('online', handleOnline);
+    globalThis.window.addEventListener('offline', handleOffline);
 
     return () => {
-      window.removeEventListener('online', handleOnline);
-      window.removeEventListener('offline', handleOffline);
+      globalThis.window.removeEventListener('online', handleOnline);
+      globalThis.window.removeEventListener('offline', handleOffline);
     };
   }, []);
 
@@ -84,9 +84,16 @@ const Header = ({ className = '' }: HeaderProps) => {
               />
             )}
             
-            <div 
-              className="flex items-center space-x-3 cursor-pointer group"
+            <button 
+              className="flex items-center space-x-3 cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-lg transition-all"
               onClick={handleLogoClick}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  handleLogoClick();
+                }
+              }}
+              aria-label="Go to home page"
             >
               <div className="flex items-center justify-center w-8 h-8 bg-primary rounded-lg group-hover:bg-primary/90 transition-smooth">
                 <Icon 
@@ -104,7 +111,7 @@ const Header = ({ className = '' }: HeaderProps) => {
                   Global Time Zones
                 </span>
               </div>
-            </div>
+            </button>
           </div>
 
           <div className="flex items-center space-x-3">
@@ -159,7 +166,7 @@ const Header = ({ className = '' }: HeaderProps) => {
             <Button
               variant="outline"
               size="sm"
-              onClick={() => window.location.reload()}
+              onClick={() => globalThis.window.location.reload()}
               className="border-warning/30 text-warning hover:bg-warning/10"
             >
               Retry

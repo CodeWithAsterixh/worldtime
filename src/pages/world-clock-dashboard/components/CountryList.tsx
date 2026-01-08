@@ -22,7 +22,7 @@ const CountryList = ({
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {Array.from({ length: 12 }).map((_, index) => (
           <CountryCard
-            key={index}
+            key={index+1}
             country={null as any}
             onSelect={() => {}}
             isLoading={true}
@@ -76,7 +76,7 @@ const CountryList = ({
           <div className="flex items-center space-x-2 text-sm text-muted-foreground">
             <Icon name="Search" size={16} />
             <span>
-              Found {countries.length} result{countries.length !== 1 ? 's' : ''} for "{searchQuery}"
+              Found {countries.length} result{countries.length === 1 ? '' : 's'} for "{searchQuery}"
             </span>
           </div>
           <div className="text-xs text-muted-foreground font-mono">

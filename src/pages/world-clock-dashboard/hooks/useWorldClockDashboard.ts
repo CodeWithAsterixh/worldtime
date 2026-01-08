@@ -78,7 +78,7 @@ export const useWorldClockDashboard = () => {
             setState(prev => ({ ...prev, showPWAPrompt: true }));
           }, 5000);
         }
-      } catch (error) {
+      } catch {
         setState(prev => ({
           ...prev,
           error: 'Failed to load country data',

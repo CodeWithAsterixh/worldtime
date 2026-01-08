@@ -41,13 +41,13 @@ const ColorSchemePicker = ({ selectedScheme, onSchemeChange }: ColorSchemePicker
   };
 
   const handleCustomModeToggle = () => {
-    if (!isCustomMode) {
-      setIsCustomMode(true);
-      handleCustomPrimaryChange(customPrimaryColor);
-    } else {
+    if (isCustomMode) {
       setIsCustomMode(false);
       // Reset to selected preset
       onSchemeChange(selectedScheme);
+    } else {
+      setIsCustomMode(true);
+      handleCustomPrimaryChange(customPrimaryColor);
     }
   };
 
@@ -94,60 +94,7 @@ const ColorSchemePicker = ({ selectedScheme, onSchemeChange }: ColorSchemePicker
           </div>
         </div>
 
-        {!isCustomMode ? (
-          // Preset Color Schemes
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {COLOR_SCHEMES.map((option) => (
-              <button
-                key={option.id}
-                onClick={() => handlePresetSelect(option.id)}
-                className={`p-4 border-2 rounded-lg transition-all text-left hover:shadow-elevation-md ${
-                  selectedScheme === option.id && !isCustomMode
-                    ? 'border-primary bg-primary/5' : 'border-border bg-surface hover:border-primary/20'
-                }`}
-              >
-                <div className="flex items-center justify-between mb-3">
-                  <h4 className="font-medium text-foreground">{option.name}</h4>
-                  {selectedScheme === option.id && !isCustomMode && (
-                    <Icon name="Check" size={16} className="text-primary" />
-                  )}
-                </div>
-
-                <div className="space-y-2">
-                  <div className="flex space-x-2">
-                    <div
-                      className="w-6 h-6 rounded-full border border-border"
-                      style={{ backgroundColor: option.primary }}
-                    />
-                    <div
-                      className="w-6 h-6 rounded-full border border-border"
-                      style={{ backgroundColor: option.accent }}
-                    />
-                  </div>
-
-                  <div
-                    className="p-3 rounded-md border"
-                    style={{
-                      backgroundColor: option.preview.background,
-                      borderColor: option.preview.border,
-                    }}
-                  >
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center space-x-2">
-                        <div className="text-xs font-medium" style={{ color: option.preview.text }}>
-                          🇺🇸 United States
-                        </div>
-                      </div>
-                      <div className="text-xs font-mono" style={{ color: option.primary }}>
-                        12:34 PM
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </button>
-            ))}
-          </div>
-        ) : (
+        {isCustomMode ? (
           // Custom Color Picker Mode
           <div className="space-y-6">
             <div className={`p-6 border-2 rounded-lg ${
@@ -224,6 +171,59 @@ const ColorSchemePicker = ({ selectedScheme, onSchemeChange }: ColorSchemePicker
                 </div>
               </div>
             </div>
+          </div>
+        ) : (
+          // Preset Color Schemes
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {COLOR_SCHEMES.map((option) => (
+              <button
+                key={option.id}
+                onClick={() => handlePresetSelect(option.id)}
+                className={`p-4 border-2 rounded-lg transition-all text-left hover:shadow-elevation-md ${
+                  selectedScheme === option.id && !isCustomMode
+                    ? 'border-primary bg-primary/5' : 'border-border bg-surface hover:border-primary/20'
+                }`}
+              >
+                <div className="flex items-center justify-between mb-3">
+                  <h4 className="font-medium text-foreground">{option.name}</h4>
+                  {selectedScheme === option.id && !isCustomMode && (
+                    <Icon name="Check" size={16} className="text-primary" />
+                  )}
+                </div>
+
+                <div className="space-y-2">
+                  <div className="flex space-x-2">
+                    <div
+                      className="w-6 h-6 rounded-full border border-border"
+                      style={{ backgroundColor: option.primary }}
+                    />
+                    <div
+                      className="w-6 h-6 rounded-full border border-border"
+                      style={{ backgroundColor: option.accent }}
+                    />
+                  </div>
+
+                  <div
+                    className="p-3 rounded-md border"
+                    style={{
+                      backgroundColor: option.preview.background,
+                      borderColor: option.preview.border,
+                    }}
+                  >
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center space-x-2">
+                        <div className="text-xs font-medium" style={{ color: option.preview.text }}>
+                          🇺🇸 United States
+                        </div>
+                      </div>
+                      <div className="text-xs font-mono" style={{ color: option.primary }}>
+                        12:34 PM
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </button>
+            ))}
           </div>
         )}
       </div>

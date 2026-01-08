@@ -14,7 +14,7 @@ const PermissionsPanel = ({ permissions, onPermissionChange }: PermissionToggleP
   const handlePermissionRequest = async (permission: keyof typeof permissions) => {
     try {
       if (permission === 'location') {
-        const result = await navigator.geolocation.getCurrentPosition(
+        navigator.geolocation.getCurrentPosition(
           () => onPermissionChange(permission, true),
           () => onPermissionChange(permission, false)
         );

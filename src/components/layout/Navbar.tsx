@@ -1,8 +1,7 @@
+import Icon from 'components/common/AppIcon';
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import Icon from 'components/common/AppIcon';
 import Button from '../ui/Button';
-import { List } from 'lucide-react';
 
 /**
  * The sidebar navigation component for the application.
@@ -110,9 +109,16 @@ const Navbar: React.FC = () => {
       {isMobileMenuOpen && (
         <div className="lg:hidden fixed inset-0 z-[9998] flex items-end justify-center">
           {/* Backdrop */}
-          <div 
-            className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+          <button 
+            className="absolute inset-0 bg-black/50 backdrop-blur-sm w-full h-full border-none p-0 cursor-default"
             onClick={() => setIsMobileMenuOpen(false)}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
+                setIsMobileMenuOpen(false);
+              }
+            }}
+            aria-label="Close navigation menu"
+            type="button"
           />
           
           {/* Menu */}

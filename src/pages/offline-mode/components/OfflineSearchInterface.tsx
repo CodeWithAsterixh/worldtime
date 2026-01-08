@@ -57,13 +57,13 @@ const OfflineSearchInterface = ({
   const highlightMatch = (text: string, query: string) => {
     if (!query.trim()) return text;
     
-    const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
     const regex = new RegExp(`(${escapedQuery})`, 'gi');
     const parts = text.split(regex);
     
     return parts.map((part, index) => 
       regex.test(part) ? (
-        <mark key={index} className="bg-accent/30 text-accent-foreground rounded px-0.5">
+        <mark key={index+1} className="bg-accent/30 text-accent-foreground rounded px-0.5">
           {part}
         </mark>
       ) : part
@@ -111,7 +111,7 @@ const OfflineSearchInterface = ({
           {filteredResults.length > 0 ? (
             <>
               <div className="px-4 py-2 text-xs text-muted-foreground border-b border-border bg-muted/30 flex items-center justify-between">
-                <span>{filteredResults.length} cached result{filteredResults.length !== 1 ? 's' : ''}</span>
+                <span>{filteredResults.length} cached result{filteredResults.length === 1 ? '' : 's'}</span>
                 <div className="flex items-center space-x-1">
                   <Icon name="Database" size={12} className="text-warning" />
                   <span className="text-warning">Offline Mode</span>

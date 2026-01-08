@@ -49,7 +49,7 @@ const RegionSection = ({ region, isExpanded, onToggle }: RegionSectionProps) => 
             <div className="flex items-center space-x-2 text-sm text-muted-foreground">
               <span>{getRegionTypeLabel(region.type)}</span>
               <span>•</span>
-              <span>{region.timezones.length} timezone{region.timezones.length !== 1 ? 's' : ''}</span>
+              <span>{region.timezones.length} timezone{region.timezones.length === 1 ? '' : 's'}</span>
             </div>
           </div>
         </div>

@@ -22,8 +22,8 @@ const PWAInstallSection = ({ onInstallClick, isInstallable, isInstalled }: PWAIn
       setPlatform('Android');
     } else if (userAgent.includes('iphone') || userAgent.includes('ipad')) {
       setPlatform('iOS');
-    } else if (userAgent.includes('windows')) {
-      setPlatform('Windows');
+    } else if (userAgent.includes('globalThis.windows')) {
+      setPlatform('globalThis.windows');
     } else if (userAgent.includes('mac')) {
       setPlatform('macOS');
     } else {
@@ -36,10 +36,10 @@ const PWAInstallSection = ({ onInstallClick, isInstallable, isInstalled }: PWAIn
       setInstallPrompt(e);
     };
 
-    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+    globalThis.window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
     
     return () => {
-      window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+      globalThis.window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
     };
   }, []);
 
@@ -71,7 +71,7 @@ const PWAInstallSection = ({ onInstallClick, isInstallable, isInstalled }: PWAIn
         return 'Smartphone';
       case 'Android':
         return 'Smartphone';
-      case 'Windows':
+      case 'globalThis.windows':
         return 'Monitor';
       case 'macOS':
         return 'Monitor';

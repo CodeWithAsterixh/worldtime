@@ -40,12 +40,22 @@ export const SelectOption: React.FC<SelectOptionProps> = ({ option }) => {
 
   return (
     <div
+      role="option"
+      tabIndex={option.disabled ? -1 : 0}
+      aria-selected={isSelected(option.value)}
+      aria-disabled={option.disabled}
       className={cn(
-        'relative flex cursor-pointer select-none items-center rounded-sm px-3 py-2 text-sm outline-none hover:bg-accent hover:text-accent-foreground',
+        'relative flex cursor-pointer select-none items-center rounded-sm px-3 py-2 text-sm outline-none hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground',
         isSelected(option.value) && 'bg-primary text-primary-foreground',
         option.disabled && 'pointer-events-none opacity-50'
       )}
       onClick={handleSelect}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleSelect();
+        }
+      }}
     >
       <span className="flex-1">{option.label}</span>
       {multiple && isSelected(option.value) && <Check className="h-4 w-4" />}

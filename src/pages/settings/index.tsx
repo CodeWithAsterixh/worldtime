@@ -49,7 +49,7 @@ const SettingsPage = () => {
       }
       
       // Check if app is already installed
-      if (window.matchMedia('(display-mode: standalone)').matches) {
+      if (globalThis.window.matchMedia('(display-mode: standalone)').matches) {
         setIsInstalled(true);
       }
     };
